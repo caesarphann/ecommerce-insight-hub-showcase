@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Shell from '../components/Shell.astro';
+import AppFrame from '../components/AppFrame.astro';
+import ChartCard from '../components/ChartCard.astro';
+---
+<Base title="Products & regions · E-Commerce Insight Hub">
+  <Shell page="products" title="Products & regions" lede="What sells, where, and when. Click any bar to filter every chart.">
+    <AppFrame>
+      <section class="grid">
+        <ChartCard id="cat" title="Categories by revenue" tall hint="The 25 biggest categories plus any you select. All 74 are in the Analyst Explorer." />
+        <ChartCard id="state" title="Revenue by customer state" />
+        <ChartCard id="wday" title="Orders by weekday" />
+        <ChartCard id="freight" title="Freight share of revenue by state" />
+        <div class="wide" id="repeat-card" style="grid-column:1/-1">
+          <ChartCard id="repeat" title="Returning-customer share by month" wide hint="Orders from a customer who had ordered before." />
+        </div>
+        <p class="note wide" id="repeat-missing" style="grid-column:1/-1" hidden>The returning-customer view needs a data file built after Milestone 4: re-run <code>python -m etl build</code>.</p>
+      </section>
+    </AppFrame>
+  </Shell>
+</Base>
+<script>import '../scripts/products';</script>

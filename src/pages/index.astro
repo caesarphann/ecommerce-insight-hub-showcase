@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Shell from '../components/Shell.astro';
+import AppFrame from '../components/AppFrame.astro';
+import ChartCard from '../components/ChartCard.astro';
+---
+<Base title="Executive summary · E-Commerce Insight Hub">
+  <Shell page="summary" title="E-Commerce Insight Hub" lede="Executive summary. Click any bar, point or state to filter every tile and chart.">
+    <AppFrame tiles={false}>
+      <h2 class="xhead" id="xs-head" aria-live="polite">&nbsp;</h2>
+      <p class="mut sm" id="xs-sub">Written by rules from the data, not by AI.</p>
+      <section class="xtop">
+        <div class="xleft">
+          <div class="xtiles" id="xtiles" aria-label="Key figures"></div>
+          <ChartCard id="yoy" title="Revenue: this year vs last year" hint="Dashed line: the same month a year earlier, shown only where that month is complete." />
+        </div>
+        <aside class="card attn" id="attn" aria-label="Needs attention">
+          <h2>Needs attention</h2>
+          <p class="mut sm" id="attn-sub"></p>
+          <div id="attn-list"></div>
+        </aside>
+      </section>
+      <section class="xgrid2">
+        <ChartCard id="cat" title="Revenue change by category (YoY)" hint="Top 10 categories by revenue in the period, against the same period a year earlier." />
+        <ChartCard id="ontime" title="On-time delivery vs review score, by month" />
+      </section>
+      <section class="xgrid2">
+        <ChartCard id="pay" title="Payment mix shift (share of orders)" hint="Share of orders by the type of their largest payment, against a year earlier." />
+        <ChartCard id="sellers" title="Share of revenue from the top 10 sellers" />
+      </section>
+      <details class="defs"><summary>Metric definitions</summary><dl id="defs"></dl></details>
+    </AppFrame>
+  </Shell>
+</Base>
+<script>import '../scripts/summary';</script>

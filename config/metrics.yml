@@ -1,0 +1,69 @@
+# Metric definitions: single source of truth, shown on the page. KPI list approved in Milestone 3 (DECISIONS #21).
+# Order of the first six = the Executive summary tiles. `better` drives the green/red change chip (rates: lower is better).
+revenue:
+  label: Revenue
+  definition: Sum of item price over all order items (freight excluded).
+  format: money
+  better: higher
+orders:
+  label: Orders
+  definition: Count of each order's first item row.
+  format: integer
+  better: higher
+aov:
+  label: Avg order value
+  definition: Revenue divided by Orders. Exact with no category or seller filter; shown with "≈" when one is active (items of an order can sit in another category).
+  format: money
+  better: higher
+late_rate:
+  label: Late delivery rate
+  definition: Share of delivered orders whose delivery date is after the estimated date (calendar days). Change shown in percentage points.
+  format: percent
+  better: lower
+deliv_days:
+  label: Avg delivery days
+  definition: Mean whole days from purchase to delivery, over delivered orders.
+  format: days
+  better: lower
+review_score:
+  label: Avg review score
+  definition: Mean of each order's latest review score (1 to 5), over orders with a review.
+  format: score
+  better: higher
+# Supporting measures (charts, not tiles)
+freight_share:
+  label: Freight share of revenue
+  definition: Freight divided by Revenue.
+  format: percent
+  better: lower
+repeat_share:
+  label: Returning-customer share
+  definition: Share of orders placed by a customer who had ordered before. Needs the `repeat` flag added to the ETL (optional extra, DECISIONS #22).
+  format: percent
+  better: higher
+# Funnel measures (Milestone 5, DECISIONS #23, #24). Shares of the orders in view.
+won_rate:
+  label: Closed won (delivered)
+  definition: Share of orders whose status is delivered.
+  format: percent
+  better: higher
+lost_rate:
+  label: Lost (canceled or unavailable)
+  definition: Share of orders whose status is canceled or unavailable.
+  format: percent
+  better: lower
+open_rate:
+  label: Still open
+  definition: Share of orders in any other status (created, approved, invoiced, processing, shipped).
+  format: percent
+  better: lower
+ontime_rate:
+  label: On time (of delivered)
+  definition: Share of delivered orders with a delivery date on or before the estimated date (the 8 delivered orders without a delivery date are left out).
+  format: percent
+  better: higher
+rated45_rate:
+  label: Rated 4-5 (of delivered)
+  definition: Share of delivered orders with a review whose latest score is 4 or 5.
+  format: percent
+  better: higher

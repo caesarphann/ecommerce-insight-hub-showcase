@@ -1,0 +1,26 @@
+# Executive summary: headline and "Needs attention" cards (DECISIONS #46). Deterministic rules, no LLM, run in the browser so
+# they follow the filters. Each card compares the latest period with the one before (and with a year earlier for good news).
+# Thresholds live here; the rules are in src/lib/attention.ts and are tested in src/lib/attention.test.ts.
+max_cards: 6               # alerts first, then watch, then good news
+flat_pct: 0.5              # a revenue move smaller than this many percent reads as "flat"
+late:
+  alert_pp: 1.0            # ALERT when the late rate rises by at least this many percentage points vs the prior month
+  ease_pp: 1.0             # headline says "easing" when it falls by at least this much
+  min_orders: 30           # a state needs this many orders in both months to be named the largest contributor
+review:
+  alert_drop: 0.10         # ALERT when the average review score falls by at least this much vs the prior month
+revenue:
+  watch_pct: 5             # WATCH when revenue falls by at least this many percent vs the prior month
+  alert_pct: 15            # ALERT at this size
+category:
+  min_prev_share_pct: 3    # only categories with at least this share of last month's revenue can be flagged
+  watch_pct: 8             # WATCH when a category's revenue falls by at least this many percent vs the prior month
+seller:
+  min_share_pct: 10        # WATCH when one named seller carries at least this share of late orders ...
+  min_rise_pp: 3           # ... and it rose by at least this many percentage points vs the prior month
+  min_late_orders: 20      # ... and there were at least this many late orders in total
+good:
+  revenue_yoy_pct: 10      # GOOD NEWS when revenue is up at least this many percent on the same month last year
+  days_yoy: 0.5            # delivery at least this many days faster than a year earlier
+  review_yoy: 0.05         # average review score at least this much higher than a year earlier
+  late_yoy_pp: 1.0         # late rate at least this many percentage points lower than a year earlier

@@ -1,0 +1,13 @@
+---
+// One chart with its title, optional hint line and the standard empty state.
+interface Props { id: string; title: string; wide?: boolean; hint?: string; tall?: boolean; hidden?: boolean }
+const { id, title, wide = false, hint, tall = false } = Astro.props;
+---
+<div class={`card${wide ? ' wide' : ''}${tall ? ' tall' : ''}`} id={`card-${id}`}>
+  <h2>{title}</h2>
+  {hint && <p class="mut sm hint">{hint}</p>}
+  <div class="chartwrap">
+    <div class="chart" id={`c-${id}`} role="img" aria-label={title}></div>
+    <p class="note empty" id={`e-${id}`} hidden>No orders match these filters.</p>
+  </div>
+</div>

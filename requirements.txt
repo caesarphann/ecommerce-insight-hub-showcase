@@ -1,0 +1,8 @@
+PyYAML==6.0.3
+pytest==8.4.2
+ruff==0.14.1
+pandas==3.1.2
+pandera==0.36.0
+pyarrow==26.0.1
+kaggle==2.2.5
+six==1.17.0

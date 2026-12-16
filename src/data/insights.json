@@ -1,0 +1,190 @@
+{
+ "window": [
+  "2017-02",
+  "2018-08"
+ ],
+ "months": {
+  "2017-03": [
+   {
+    "id": "revenue_move",
+    "tone": "good",
+    "text": "Revenue rose 51% vs Feb 2017, to $374,344."
+   },
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Computers accessories became the top category by revenue, replacing Health beauty."
+   }
+  ],
+  "2017-04": [
+   {
+    "id": "slower_delivery",
+    "tone": "bad",
+    "text": "Average delivery took 2.0 days longer than in Mar 2017 (14.4 days)."
+   },
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Sports leisure became the top category by revenue, replacing Computers accessories."
+   }
+  ],
+  "2017-05": [
+   {
+    "id": "revenue_move",
+    "tone": "good",
+    "text": "Revenue rose 41% vs Apr 2017, to $506,071."
+   },
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Health beauty became the top category by revenue, replacing Sports leisure."
+   }
+  ],
+  "2017-06": [
+   {
+    "id": "revenue_move",
+    "tone": "bad",
+    "text": "Revenue fell 14% vs May 2017, to $433,039."
+   },
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Cool stuff became the top category by revenue, replacing Health beauty."
+   }
+  ],
+  "2017-07": [
+   {
+    "id": "revenue_move",
+    "tone": "good",
+    "text": "Revenue rose 15% vs Jun 2017, to $498,031."
+   },
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Bed bath table became the top category by revenue, replacing Cool stuff."
+   }
+  ],
+  "2017-08": [
+   {
+    "id": "revenue_move",
+    "tone": "good",
+    "text": "Revenue rose 15% vs Jul 2017, to $573,972."
+   }
+  ],
+  "2017-09": [
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Computers became the top category by revenue, replacing Bed bath table."
+   }
+  ],
+  "2017-10": [
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Watches gifts became the top category by revenue, replacing Computers."
+   }
+  ],
+  "2017-11": [
+   {
+    "id": "revenue_move",
+    "tone": "good",
+    "text": "Revenue rose 52% vs Oct 2017, to $1,010,271."
+   },
+   {
+    "id": "late_spike",
+    "tone": "bad",
+    "text": "Late deliveries jumped 8.2 points vs Oct 2017, to 12.4% of delivered orders."
+   },
+   {
+    "id": "review_drop_with_late",
+    "tone": "bad",
+    "text": "Reviews slipped to 3.94 (from 4.16) while late deliveries rose 8.2 points."
+   },
+   {
+    "id": "slower_delivery",
+    "tone": "bad",
+    "text": "Average delivery took 3.3 days longer than in Oct 2017 (14.7 days)."
+   }
+  ],
+  "2017-12": [
+   {
+    "id": "revenue_move",
+    "tone": "bad",
+    "text": "Revenue fell 26% vs Nov 2017, to $743,914."
+   }
+  ],
+  "2018-01": [
+   {
+    "id": "revenue_move",
+    "tone": "good",
+    "text": "Revenue rose 28% vs Dec 2017, to $950,030."
+   },
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Sports leisure became the top category by revenue, replacing Watches gifts."
+   }
+  ],
+  "2018-02": [
+   {
+    "id": "revenue_move",
+    "tone": "bad",
+    "text": "Revenue fell 11% vs Jan 2018, to $844,179."
+   },
+   {
+    "id": "late_spike",
+    "tone": "bad",
+    "text": "Late deliveries jumped 8.4 points vs Jan 2018, to 14.1% of delivered orders."
+   },
+   {
+    "id": "review_drop_with_late",
+    "tone": "bad",
+    "text": "Reviews slipped to 3.84 (from 4.06) while late deliveries rose 8.4 points."
+   },
+   {
+    "id": "slower_delivery",
+    "tone": "bad",
+    "text": "Average delivery took 2.9 days longer than in Jan 2018 (16.5 days)."
+   },
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Computers accessories became the top category by revenue, replacing Sports leisure."
+   }
+  ],
+  "2018-03": [
+   {
+    "id": "revenue_move",
+    "tone": "good",
+    "text": "Revenue rose 16% vs Feb 2018, to $983,213."
+   },
+   {
+    "id": "late_spike",
+    "tone": "bad",
+    "text": "Late deliveries jumped 4.8 points vs Feb 2018, to 19.0% of delivered orders."
+   },
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Watches gifts became the top category by revenue, replacing Computers accessories."
+   }
+  ],
+  "2018-04": [],
+  "2018-05": [],
+  "2018-06": [
+   {
+    "id": "revenue_move",
+    "tone": "bad",
+    "text": "Revenue fell 13% vs May 2018, to $865,124."
+   },
+   {
+    "id": "category_leader_change",
+    "tone": "flat",
+    "text": "Health beauty became the top category by revenue, replacing Watches gifts."
+   }
+  ],
+  "2018-07": [],
+  "2018-08": []
+ }
+}

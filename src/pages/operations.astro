@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Shell from '../components/Shell.astro';
+import AppFrame from '../components/AppFrame.astro';
+import ChartCard from '../components/ChartCard.astro';
+---
+<Base title="Operations · E-Commerce Insight Hub">
+  <Shell page="operations" title="Operations" lede="Delivery, cancellations and reviews, with the 30-day order funnel. Compare mode applies to the tiles.">
+    <AppFrame>
+      <section class="card" id="funnel-card">
+        <h2 id="fun-title">Order funnel</h2>
+        <p class="note" id="no-timing" hidden>This data file has no approval or shipping dates yet, so Approved and Shipped count orders that ever reached those steps. Re-run <code>python -m etl build</code> for the exact 30-day view.</p>
+        <div id="funnel" class="fun"></div>
+        <p class="note empty-inline" id="e-funnel" hidden>No orders match these filters.</p>
+        <p class="mut sm" id="recon"></p>
+      </section>
+      <section class="grid">
+        <div class="card wide">
+          <h2>Funnel by month of order (<span data-win>30</span>-day window)</h2>
+          <p class="mut sm hint">Each row is the orders placed that month. Each cell shows the share of the orders placed that month and how far it is from the average of the months in view: green is better than usual, red is worse (for Lost and Still open, lower is better). The latest month is at the top and about 12 months show at a time: scroll for the rest. Click a row to filter.</p>
+          <div class="tablewrap scroll12"><table id="mtable" class="xtbl"></table></div>
+          <p class="note empty-inline" id="e-mtable" hidden>No orders match these filters.</p>
+        </div>
+        <ChartCard id="trend" title="Share of orders reaching each step, by month" wide hint="Approved, Shipped and Delivered as a share of the orders placed that month. Click a point to filter by month." />
+      </section>
+      <p class="mut sm">Approved and Shipped use the approval and carrier dates; Delivered, lost and open come from the order status (DECISIONS #24). A delivery after day 30 counts as still open at day 30. Orders placed less than 30 days before the data ends are left out.</p>
+      <section class="grid">
+        <ChartCard id="map" title="Where revenue comes from (by state)" hint="Each tile is a state, placed roughly where it sits on the map. Darker = more revenue. Follows the period set by the compare toggle." />
+      </section>
+      <section class="card soon" id="soon">
+        <h2>More Operations charts arrive in Milestone 6</h2>
+        <p class="mut">The order funnel above is live; its window toggle, month picker and segment filters come in Milestone 5. Still planned (DECISIONS #37):</p>
+        <ul>
+          <li>Revenue lost to cancelled and late orders, month over month</li>
+          <li>Late-rate trend with a target line (starts at 5%)</li>
+          <li>Delivery days by distance</li>
+          <li>Approval-to-ship distribution</li>
+          <li>Late rate by seller</li>
+          <li>Cancel rate by category</li>
+          <li>Review score by lateness</li>
+          <li>Late rate by weekday</li>
+          <li>Same-state against cross-state delivery</li>
+          <li>Wait against product weight or size</li>
+          <li>Repeat-customer chart</li>
+        </ul>
+      </section>
+    </AppFrame>
+  </Shell>
+</Base>
+<script>import '../scripts/operations';</script>

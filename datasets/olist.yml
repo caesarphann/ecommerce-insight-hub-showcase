@@ -1,0 +1,72 @@
+# Dataset config. Everything dataset-specific lives here, not in code. Source details go in the README only.
+name: olist
+grain: order_item
+publish_dir: src/data
+kaggle_slug: olistbr/brazilian-ecommerce   # used only by `etl build --kaggle`; token comes from the environment
+
+# Files inside the downloaded zip and the columns we read (anything else is never loaded).
+files:
+  orders:
+    file: olist_orders_dataset.csv
+    columns: [order_id, customer_id, order_status, order_purchase_timestamp, order_approved_at,
+              order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date]
+  items:
+    file: olist_order_items_dataset.csv
+    columns: [order_id, order_item_id, product_id, seller_id, price, freight_value]
+  products:
+    file: olist_products_dataset.csv
+    columns: [product_id, product_category_name, product_weight_g, product_length_cm, product_height_cm,
+              product_width_cm]
+  customers:
+    file: olist_customers_dataset.csv
+    columns: [customer_id, customer_unique_id, customer_state, customer_zip_code_prefix]   # unique id -> `cust` code, `repeat`
+  reviews:
+    file: olist_order_reviews_dataset.csv
+    columns: [order_id, review_score, review_creation_date]
+  translation:
+    file: product_category_name_translation.csv
+    columns: [product_category_name, product_category_name_english]
+  # Added under DECISIONS #36/#38: payments (aggregated per order), seller and customer zip prefixes and the
+  # zip-prefix lat/long table (used only to compute an approximate distance; coordinates are never published).
+  payments:
+    file: olist_order_payments_dataset.csv
+    columns: [order_id, payment_sequential, payment_type, payment_installments, payment_value]
+  sellers:
+    file: olist_sellers_dataset.csv
+    columns: [seller_id, seller_zip_code_prefix]
+  geolocation:
+    file: olist_geolocation_dataset.csv
+    columns: [geolocation_zip_code_prefix, geolocation_lat, geolocation_lng]
+
+epoch: "2016-01-01"          # `day` = whole days since this date
+unknown_category: Unknown
+seller_top_n: 15             # top sellers by revenue keep their own code; the rest become "Other sellers"
+other_seller_label: Other sellers
+seller_label: "Seller {n}"   # codes only; real seller ids never leave the pipeline
+
+# Order status values in display order (codes follow this order). Unlisted values make the build fail.
+statuses: [delivered, shipped, invoiced, processing, approved, created, canceled, unavailable]
+
+# Payment types in display order (codes follow this order). Unlisted values make the build fail.
+payment_types: [credit_card, boleto, voucher, debit_card, not_defined]
+
+# Funnel: furthest stage reached, from the first non-null timestamp column (decision #3, SPEC data model).
+stages:
+  - {name: created,   column: order_purchase_timestamp}
+  - {name: approved,  column: order_approved_at}
+  - {name: shipped,   column: order_delivered_carrier_date}
+  - {name: delivered, column: order_delivered_customer_date}
+
+# Month window (decision #6): a month is partial when its orders are below this share of the median month.
+# The window is the longest unbroken run of non-partial months.
+partial_month_ratio: 0.2
+
+# Months dropped from the data entirely (DECISIONS #32): the dataset's first months (Sep to Dec 2016) and last month
+# (Sep 2018) hold a handful of orders, which make every chart and rate look odd. Orders placed in them are removed
+# after the repeat flag is computed, so a later order is still marked as returning.
+exclude_months: ["2016-09", "2016-10", "2016-11", "2016-12", "2018-09"]
+
+license_notice: >-
+  Derived from the Olist Brazilian E-Commerce public dataset, licensed CC BY-NC-SA 4.0
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/). Adapted: aggregated to one row per order item,
+  identifiers replaced by codes. Share-alike: redistribute only under the same licence.

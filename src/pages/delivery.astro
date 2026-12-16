@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Shell from '../components/Shell.astro';
+import AppFrame from '../components/AppFrame.astro';
+import ChartCard from '../components/ChartCard.astro';
+---
+<Base title="Delivery & experience · E-Commerce Insight Hub">
+  <Shell page="delivery" title="Delivery & experience" lede="How late deliveries and delivery time move review scores. Click any bar to filter every chart.">
+    <AppFrame>
+      <section class="grid">
+        <ChartCard id="month" title="Late delivery rate by month" wide />
+        <ChartCard id="bucket" title="Delivery time vs review score" hint="Bars: orders. Line: average review score." />
+        <ChartCard id="late" title="Review score: on time vs late" />
+        <ChartCard id="state" title="Late delivery rate by state" hint="States with fewer than 20 delivered orders in view are hidden." />
+        <ChartCard id="days" title="Average delivery days by state" />
+      </section>
+    </AppFrame>
+  </Shell>
+</Base>
+<script>import '../scripts/delivery';</script>

@@ -1,0 +1,31 @@
+---
+import '../styles/dashboard.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'An interactive dashboard on Brazilian e-commerce orders: click any chart to filter the rest.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <script is:inline>
+      // Theme before first paint: saved choice, else light (the default, DECISIONS #40). No tracking, local only.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme-v2'); } catch (e) {}
+        if (t !== 'dark') t = 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

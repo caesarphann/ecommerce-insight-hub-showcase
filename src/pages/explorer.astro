@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Shell from '../components/Shell.astro';
+import AppFrame from '../components/AppFrame.astro';
+import ChartCard from '../components/ChartCard.astro';
+---
+<Base title="Analyst Explorer · E-Commerce Insight Hub">
+  <Shell page="explorer" title="Analyst Explorer" lede="Pick a segment, switch the measure, and every breakout re-cuts at once. Click any bar to drill in.">
+    <AppFrame>
+      <section class="card fpanel" aria-label="Filters and measure">
+        <div class="frow2">
+          <h2>Filters</h2>
+          <div class="dds" id="dds"></div>
+        </div>
+        <div class="frow2">
+          <h2>Measure</h2>
+          <div class="measure" id="measure" role="radiogroup" aria-label="Measure shown in the charts"></div>
+          <button type="button" id="copy" class="reset">Copy link to this view</button>
+          <span class="mut sm" id="copy-msg" role="status"></span>
+        </div>
+      </section>
+      <section class="grid">
+        <ChartCard id="month" title="By month" wide />
+        <ChartCard id="cat" title="By category" hint="The 15 categories with most orders, plus any you select." />
+        <ChartCard id="state" title="By customer state" hint="Rates hide states with fewer than 20 orders in view." />
+        <ChartCard id="seller" title="By seller" hint="Seller codes: the 15 biggest by revenue, then Other sellers." />
+        <ChartCard id="bucket" title="By delivery time" hint="Revenue here counts each order’s first item only." />
+        <ChartCard id="wday" title="By weekday of order" />
+      </section>
+    </AppFrame>
+  </Shell>
+</Base>
+<script>import '../scripts/explorer';</script>

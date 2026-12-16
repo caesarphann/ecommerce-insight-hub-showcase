@@ -1,0 +1,75 @@
+---
+// Page frame (Milestone 2, DECISIONS #40): four tabs, sun/moon theme toggle, compare toggle, filter bar, footer credit.
+import { COMPARE_MODES } from '../lib/compare';
+type PageId = 'summary' | 'explorer' | 'finance' | 'operations' | 'delivery' | 'products';
+interface Props { page: PageId; title: string; lede: string }
+const { page, title, lede } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// Under the hub (base ends in /live/), link back to the project's page on the portfolio site.
+const hubPage = base.endsWith('/live/') ? base.slice(0, -'live/'.length) : null;
+const tabs: { id: PageId; label: string; href: string }[] = [
+  { id: 'summary', label: 'Executive summary', href: base },
+  // Finance is hidden until its milestone ships (publish plan, 2026-12-16); the page still exists at /finance/.
+  { id: 'operations', label: 'Operations', href: `${base}operations/` },
+  // Finance goes here once built (hidden until then). CP's tab order, 2026-12-16: Executive summary, Operations, Finance, Analyst Explorer.
+  { id: 'explorer', label: 'Analyst Explorer', href: `${base}explorer/` },
+];
+// Views from before the rebuild: still reachable, not in the tab bar; each is replaced by a later milestone (#37). The funnel now lives in Operations (#41).
+const earlier: { id: PageId; label: string; href: string }[] = [
+  { id: 'delivery', label: 'Delivery & experience', href: `${base}delivery/` },
+  { id: 'products', label: 'Products & regions', href: `${base}products/` },
+];
+---
+<main>
+  <div class="top">
+    <p class="mut sm crumb">{hubPage && <><a href={hubPage}>← Portfolio</a> · </>}Insight Hub</p>
+  </div>
+  <h1>{title}</h1>
+  <p class="mut">{lede}</p>
+  <div class="ctl">
+    <div class="nav2">
+      <nav class="switch" aria-label="Tabs">
+        {tabs.map((t) => <a href={t.href} aria-current={page === t.id ? 'page' : undefined}>{t.label}</a>)}
+      </nav>
+      <div class="seg theme-seg" id="theme" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="light" aria-pressed="true" aria-label="Light mode" title="Light mode">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"></path></g></svg>
+        </button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="cbar">
+      <div class="seg" id="compare" role="radiogroup" aria-label="Compare change chips by">
+        {COMPARE_MODES.map((m) => <button type="button" role="radio" aria-checked="false" data-cmp={m.id} title={m.help}>{m.label}</button>)}
+      </div>
+      <div id="filterbar" class="bar fbar" role="region" aria-label="Active filters"></div>
+    </div>
+  </div>
+  <slot />
+  <footer>
+    <p>Data: Olist Brazilian e-commerce orders, 2016 to 2018, CC BY-NC-SA 4.0 (source credited in the project README).</p>
+    <p>Built by CP with Claude Code.</p>
+    <p class="sm">Earlier views, until the rebuild replaces them: {earlier.map((e, i) => <>{i > 0 && ' · '}<a href={e.href} aria-current={page === e.id ? 'page' : undefined}>{e.label}</a></>)}</p>
+  </footer>
+</main>
+<script>
+  // Theme: the pre-paint script in Base.astro sets it (light by default); this switches and remembers it (local only).
+  const root = document.documentElement;
+  const themeBtns = document.querySelectorAll<HTMLButtonElement>('[data-theme-set]');
+  function paintTheme(): void {
+    themeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === root.dataset.theme)));
+  }
+  themeBtns.forEach((b) => b.addEventListener('click', () => {
+    root.dataset.theme = b.dataset.themeSet === 'dark' ? 'dark' : 'light';
+    try { localStorage.setItem('theme-v2', root.dataset.theme); } catch { /* private mode: keep for this visit only */ }
+    paintTheme();
+  }));
+  paintTheme();
+  // Compare toggle: the page script (lib/page.ts) wires it to the store; before data loads the URL says which is on.
+  const cmp = new URLSearchParams(location.search).get('cmp') ?? 'mom';
+  document.querySelectorAll<HTMLButtonElement>('[data-cmp]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.cmp === cmp)));
+  // Filters and compare mode live in the URL: carry them across the tab switch (the store also keeps these links current).
+  if (location.search) document.querySelectorAll<HTMLAnchorElement>('nav.switch a').forEach((a) => { a.search = location.search; });
+</script>

@@ -1,0 +1,395 @@
+{
+ "dataset": "olist",
+ "built": "2026-12-16",
+ "source": "kaggle api",
+ "license": "Derived from the Olist Brazilian E-Commerce public dataset, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Adapted: aggregated to one row per order item, identifiers replaced by codes. Share-alike: redistribute only under the same licence.",
+ "rows": 112279,
+ "orders": 98353,
+ "epoch": "2016-01-01",
+ "lookups": {
+  "cat": [
+   "bed_bath_table",
+   "health_beauty",
+   "sports_leisure",
+   "furniture_decor",
+   "computers_accessories",
+   "housewares",
+   "watches_gifts",
+   "telephony",
+   "garden_tools",
+   "auto",
+   "toys",
+   "cool_stuff",
+   "perfumery",
+   "baby",
+   "electronics",
+   "stationery",
+   "fashion_bags_accessories",
+   "pet_shop",
+   "office_furniture",
+   "consoles_games",
+   "luggage_accessories",
+   "construction_tools_construction",
+   "home_appliances",
+   "musical_instruments",
+   "small_appliances",
+   "home_construction",
+   "books_general_interest",
+   "food",
+   "furniture_living_room",
+   "home_confort",
+   "drinks",
+   "audio",
+   "construction_tools_lights",
+   "market_place",
+   "air_conditioning",
+   "kitchen_dining_laundry_garden_furniture",
+   "food_drink",
+   "books_technical",
+   "industry_commerce_and_business",
+   "fashion_shoes",
+   "fixed_telephony",
+   "costruction_tools_garden",
+   "home_appliances_2",
+   "agro_industry_and_commerce",
+   "art",
+   "computers",
+   "signaling_and_security",
+   "construction_tools_safety",
+   "christmas_supplies",
+   "fashion_underwear_beach",
+   "fashion_male_clothing",
+   "furniture_bedroom",
+   "costruction_tools_tools",
+   "tablets_printing_image",
+   "small_appliances_home_oven_and_coffee",
+   "cine_photo",
+   "dvds_blu_ray",
+   "books_imported",
+   "fashio_female_clothing",
+   "party_supplies",
+   "diapers_and_hygiene",
+   "music",
+   "furniture_mattress_and_upholstery",
+   "flowers",
+   "home_comfort_2",
+   "fashion_sport",
+   "arts_and_craftmanship",
+   "portateis_cozinha_e_preparadores_de_alimentos",
+   "cds_dvds_musicals",
+   "la_cuisine",
+   "pc_gamer",
+   "fashion_childrens_clothes",
+   "security_and_services",
+   "Unknown"
+  ],
+  "state": [
+   "AC",
+   "AL",
+   "AM",
+   "AP",
+   "BA",
+   "CE",
+   "DF",
+   "ES",
+   "GO",
+   "MA",
+   "MG",
+   "MS",
+   "MT",
+   "PA",
+   "PB",
+   "PE",
+   "PI",
+   "PR",
+   "RJ",
+   "RN",
+   "RO",
+   "RR",
+   "RS",
+   "SC",
+   "SE",
+   "SP",
+   "TO"
+  ],
+  "seller": [
+   "Seller 1",
+   "Seller 2",
+   "Seller 3",
+   "Seller 4",
+   "Seller 5",
+   "Seller 6",
+   "Seller 7",
+   "Seller 8",
+   "Seller 9",
+   "Seller 10",
+   "Seller 11",
+   "Seller 12",
+   "Seller 13",
+   "Seller 14",
+   "Seller 15",
+   "Other sellers"
+  ],
+  "status": [
+   "delivered",
+   "shipped",
+   "invoiced",
+   "processing",
+   "approved",
+   "created",
+   "canceled",
+   "unavailable"
+  ],
+  "stage": [
+   "created",
+   "approved",
+   "shipped",
+   "delivered"
+  ],
+  "pay": [
+   "credit_card",
+   "boleto",
+   "voucher",
+   "debit_card",
+   "not_defined"
+  ]
+ },
+ "months": {
+  "months": [
+   "2017-01",
+   "2017-02",
+   "2017-03",
+   "2017-04",
+   "2017-05",
+   "2017-06",
+   "2017-07",
+   "2017-08",
+   "2017-09",
+   "2017-10",
+   "2017-11",
+   "2017-12",
+   "2018-01",
+   "2018-02",
+   "2018-03",
+   "2018-04",
+   "2018-05",
+   "2018-06",
+   "2018-07",
+   "2018-08"
+  ],
+  "orders": [
+   789,
+   1733,
+   2641,
+   2391,
+   3660,
+   3217,
+   3969,
+   4293,
+   4243,
+   4568,
+   7451,
+   5624,
+   7220,
+   6694,
+   7188,
+   6934,
+   6853,
+   6160,
+   6273,
+   6452
+  ],
+  "partial": [
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "window": [
+   "2017-02",
+   "2018-08"
+  ]
+ },
+ "revenue_cents": 1354171278,
+ "metrics": {
+  "revenue": {
+   "label": "Revenue",
+   "definition": "Sum of item price over all order items (freight excluded).",
+   "format": "money",
+   "better": "higher"
+  },
+  "orders": {
+   "label": "Orders",
+   "definition": "Count of each order's first item row.",
+   "format": "integer",
+   "better": "higher"
+  },
+  "aov": {
+   "label": "Avg order value",
+   "definition": "Revenue divided by Orders. Exact with no category or seller filter; shown with \"\u2248\" when one is active (items of an order can sit in another category).",
+   "format": "money",
+   "better": "higher"
+  },
+  "late_rate": {
+   "label": "Late delivery rate",
+   "definition": "Share of delivered orders whose delivery date is after the estimated date (calendar days). Change shown in percentage points.",
+   "format": "percent",
+   "better": "lower"
+  },
+  "deliv_days": {
+   "label": "Avg delivery days",
+   "definition": "Mean whole days from purchase to delivery, over delivered orders.",
+   "format": "days",
+   "better": "lower"
+  },
+  "review_score": {
+   "label": "Avg review score",
+   "definition": "Mean of each order's latest review score (1 to 5), over orders with a review.",
+   "format": "score",
+   "better": "higher"
+  },
+  "freight_share": {
+   "label": "Freight share of revenue",
+   "definition": "Freight divided by Revenue.",
+   "format": "percent",
+   "better": "lower"
+  },
+  "repeat_share": {
+   "label": "Returning-customer share",
+   "definition": "Share of orders placed by a customer who had ordered before. Needs the `repeat` flag added to the ETL (optional extra, DECISIONS",
+   "format": "percent",
+   "better": "higher"
+  },
+  "won_rate": {
+   "label": "Closed won (delivered)",
+   "definition": "Share of orders whose status is delivered.",
+   "format": "percent",
+   "better": "higher"
+  },
+  "lost_rate": {
+   "label": "Lost (canceled or unavailable)",
+   "definition": "Share of orders whose status is canceled or unavailable.",
+   "format": "percent",
+   "better": "lower"
+  },
+  "open_rate": {
+   "label": "Still open",
+   "definition": "Share of orders in any other status (created, approved, invoiced, processing, shipped).",
+   "format": "percent",
+   "better": "lower"
+  },
+  "ontime_rate": {
+   "label": "On time (of delivered)",
+   "definition": "Share of delivered orders with a delivery date on or before the estimated date (the 8 delivered orders without a delivery date are left out).",
+   "format": "percent",
+   "better": "higher"
+  },
+  "rated45_rate": {
+   "label": "Rated 4-5 (of delivered)",
+   "definition": "Share of delivered orders with a review whose latest score is 4 or 5.",
+   "format": "percent",
+   "better": "higher"
+  }
+ },
+ "funnel": {
+  "steps": [
+   {
+    "name": "Ordered",
+    "rule": "every order"
+   },
+   {
+    "name": "Approved",
+    "rule": "stage >= approved"
+   },
+   {
+    "name": "Shipped",
+    "rule": "stage >= shipped or status = delivered"
+   },
+   {
+    "name": "Delivered",
+    "rule": "status = delivered"
+   }
+  ],
+  "won": [
+   "delivered"
+  ],
+  "lost": [
+   "canceled",
+   "unavailable"
+  ],
+  "open": [
+   "shipped",
+   "invoiced",
+   "processing",
+   "approved",
+   "created"
+  ],
+  "quality": [
+   {
+    "name": "On time",
+    "rule": "delivery date present and late = 0"
+   },
+   {
+    "name": "Rated 4-5",
+    "rule": "review score 4 or 5"
+   }
+  ],
+  "window_days": 30
+ },
+ "attention": {
+  "max_cards": 6,
+  "flat_pct": 0.5,
+  "late": {
+   "alert_pp": 1.0,
+   "ease_pp": 1.0,
+   "min_orders": 30
+  },
+  "review": {
+   "alert_drop": 0.1
+  },
+  "revenue": {
+   "watch_pct": 5,
+   "alert_pct": 15
+  },
+  "category": {
+   "min_prev_share_pct": 3,
+   "watch_pct": 8
+  },
+  "seller": {
+   "min_share_pct": 10,
+   "min_rise_pp": 3,
+   "min_late_orders": 20
+  },
+  "good": {
+   "revenue_yoy_pct": 10,
+   "days_yoy": 0.5,
+   "review_yoy": 0.05,
+   "late_yoy_pp": 1.0
+  }
+ },
+ "data_end": 1019,
+ "funnel_totals": {
+  "ordered": 98353,
+  "approved": 98353,
+  "shipped": 97378,
+  "delivered": 96211,
+  "lost": 448,
+  "open": 1694
+ }
+}

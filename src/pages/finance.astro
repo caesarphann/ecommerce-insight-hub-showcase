@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Shell from '../components/Shell.astro';
+import AppFrame from '../components/AppFrame.astro';
+---
+<Base title="Finance · E-Commerce Insight Hub">
+  <Shell page="finance" title="Finance" lede="Revenue, order value and payments. Compare mode and filters apply to the tiles.">
+    <AppFrame>
+      <section class="card soon" id="soon">
+        <h2>Finance charts arrive in Milestone 6</h2>
+        <p class="mut">The tab, theme toggle, compare toggle, filters and KPI tiles above already work. Planned charts (DECISIONS #37):</p>
+        <ul>
+          <li>Revenue bridge: what moved revenue</li>
+          <li>Revenue with a 3-month rolling average</li>
+          <li>State revenue against the average</li>
+          <li>Average order value by category, against the prior month</li>
+          <li>Payment-type share over time</li>
+          <li>Price band mix</li>
+        </ul>
+      </section>
+    </AppFrame>
+  </Shell>
+</Base>
+<script>import '../scripts/finance';</script>

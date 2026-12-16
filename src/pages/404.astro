@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Page not found · E-Commerce Insight Hub">
+  <main>
+    <h1>Page not found</h1>
+    <p class="mut">That page doesn’t exist. <a href={base}>Go to the Executive summary</a>.</p>
+  </main>
+</Base>

@@ -1,0 +1,20 @@
+# Insight rules (DECISIONS #21, #27). Deterministic, no LLM. Each rule compares a full month with the month before
+# it, over all orders (insights ignore the dashboard filters). Thresholds and wording live here; the checks are in
+# etl/insights.py and each has a test. Placeholders: {month} {prev} {pct} {pp} {days} {value} {cat} {prev_cat} {score} {prev_score}
+rules:
+  revenue_move:
+    min_pct: 10            # fire when revenue moves by at least this many percent
+    up:   "Revenue rose {pct} vs {prev}, to {value}."
+    down: "Revenue fell {pct} vs {prev}, to {value}."
+  late_spike:
+    min_pp: 3              # late delivery rate up by at least this many percentage points
+    text: "Late deliveries jumped {pp} points vs {prev}, to {value} of delivered orders."
+  review_drop_with_late:
+    min_score_drop: 0.15   # average review score down by at least this much while late rate rose
+    min_late_pp: 1
+    text: "Reviews slipped to {score} (from {prev_score}) while late deliveries rose {pp} points."
+  slower_delivery:
+    min_days: 1            # average delivery time up by at least this many days
+    text: "Average delivery took {days} longer than in {prev} ({value})."
+  category_leader_change:
+    text: "{cat} became the top category by revenue, replacing {prev_cat}."

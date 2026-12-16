@@ -1,0 +1,19 @@
+# Order funnel (DECISIONS #22, #23, #24). An order is the "opportunity"; "closed won" = status delivered.
+# Every step counts `first` rows only. Won, lost and open are mutually exclusive and add up to all orders.
+# 30-day view (DECISIONS #31): every order is followed for this many days after purchase. A step counts only if it
+# happened inside the window; orders placed too late for a full window are left out of the funnel and counted aside.
+window_days: 30
+steps:
+  - {name: Ordered,   rule: every order}
+  - {name: Approved,  rule: stage >= approved}                       # order_approved_at present
+  - {name: Shipped,   rule: stage >= shipped or status = delivered}  # carrier date present, or delivered status
+  - {name: Delivered, rule: status = delivered}                      # closed won
+# Outcomes (CP's real data: 96,478 won, 467 lost, 1,721 open = 98,666).
+won: [delivered]
+lost: [canceled, unavailable]
+open: [shipped, invoiced, processing, approved, created]
+# Post-sale quality of won orders, shown as a separate strip (not part of conversion). Uses timestamps, so the 8
+# delivered-status orders without a delivery date are left out of these two rates.
+quality:
+  - {name: On time,    rule: delivery date present and late = 0}
+  - {name: Rated 4-5,  rule: review score 4 or 5}

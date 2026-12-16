@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Lint
+        run: ruff check .
+      - name: Config check
+        run: python -m etl check
+      - name: Tests
+        run: pytest -q
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Rule tests (Executive summary)
+        run: npm test
+      - name: Type and content check
+        run: npx astro check
+      - name: Build
+        run: npx astro build
+      - name: Privacy check (crawlers blocked, noindex everywhere)
+        run: |
+          grep -q 'noindex' dist/index.html
+          for p in explorer finance operations delivery products; do grep -q 'noindex' dist/$p/index.html; done
+          grep -q 'Disallow: /' dist/robots.txt
+          test -f dist/_headers
